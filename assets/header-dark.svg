@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" role="img" aria-label="Syed Muqriz, industrial automation, PLC and SCADA. A ladder rung: design, build, test, run.">
+<style>text{font-family:"Segoe UI",-apple-system,Helvetica,Arial,sans-serif}@keyframes k0{0%,6%{opacity:0}9%,92%{opacity:1}97%,100%{opacity:0}}.s0{animation:k0 9s linear infinite}@keyframes k1{0%,18%{opacity:0}21%,92%{opacity:1}97%,100%{opacity:0}}.s1{animation:k1 9s linear infinite}@keyframes k2{0%,30%{opacity:0}33%,92%{opacity:1}97%,100%{opacity:0}}.s2{animation:k2 9s linear infinite}@keyframes k3{0%,42%{opacity:0}45%,92%{opacity:1}97%,100%{opacity:0}}.s3{animation:k3 9s linear infinite}@media (prefers-reduced-motion:reduce){.s0,.s1,.s2,.s3{animation:none}}</style>
+<rect width="1200" height="280" rx="10" fill="#10171c"/>
+<text x="60" y="84" font-size="52" font-weight="700" fill="#eef3f5">Syed Muqriz</text>
+<text x="60" y="122" font-size="22" fill="#a9b8c0">Industrial automation: Siemens PLC, SCADA and industrial networks</text>
+<g fill="none" stroke="#8fa1ab" stroke-width="5"><path d="M60 162V256M1140 162V256"/></g>
+<g fill="none" stroke="#4a5a64" stroke-width="3.5"><path d="M60 214H237"/><path d="M263 214H477"/><path d="M503 214H717"/><path d="M743 214H968"/><path d="M237 190V238M263 190V238"/><path d="M477 190V238M503 190V238"/><path d="M717 190V238M743 190V238"/><path d="M984 189q-22 25 0 50M1032 189q22 25 0 50M1048 214H1140"/></g>
+<g fill="none" stroke="#35c46a" stroke-width="4.5"><path class="s0" d="M60 214H237"/><path class="s1" d="M263 214H477"/><path class="s2" d="M503 214H717"/><path class="s3" d="M743 214H968"/><path class="s0" d="M237 190V238M263 190V238"/><path class="s1" d="M477 190V238M503 190V238"/><path class="s2" d="M717 190V238M743 190V238"/><path class="s3" d="M984 189q-22 25 0 50M1032 189q22 25 0 50M1048 214H1140"/></g>
+<circle cx="1008" cy="214" r="9" fill="#4a5a64"/><circle class="s3" cx="1008" cy="214" r="9" fill="#35c46a"/>
+<g font-size="20" fill="#eef3f5" text-anchor="middle"><text x="250" y="174">Design</text><text x="490" y="174">Build</text><text x="730" y="174">Test</text><text x="1008" y="174">Run</text></g>
+</svg>

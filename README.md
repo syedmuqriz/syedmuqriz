@@ -1,100 +1,84 @@
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg" />
+  <img src="assets/header-light.svg" alt="Syed Muqriz, industrial automation: Siemens PLC, SCADA and industrial networks" width="100%" />
+</picture>
 
-# Hi, I'm Syed Muqriz
+<br />
 
-**Industrial Automation · PLC and SCADA · Industrial Networking**
+I build control programs for Siemens S7-1500 and test what happens when things go wrong: a stop in the middle of a movement, a jammed part, a blocked sensor.
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/syeddmuqriz-work/) [![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:sdmqrz@gmail.com)
+Industrial Electronic Automation student at UniMAP, CGPA 3.96. Before that, two years of machine maintenance in semiconductor production at Carsem.
 
-Bachelor of Technology in Industrial Electronic Automation (Hons)  
-Universiti Malaysia Perlis (UniMAP) · CGPA 3.96 · Dean's List, 4 semesters
+**Looking for a 12-month industrial internship in automation engineering.** [LinkedIn](https://www.linkedin.com/in/syeddmuqriz-work/) · [sdmqrz@gmail.com](mailto:sdmqrz@gmail.com)
 
-**Looking for a 12-month industrial internship in automation engineering**
+## Selected work: 21 factory scenes in ladder logic
 
-</div>
+<table width="100%">
+<tr>
+<td width="33%"><a href="https://github.com/syedmuqriz/factoryio-scene-solutions/tree/main/21-automated-warehouse"><img src="assets/clip-warehouse.gif" alt="Stacker crane storing pallets in a rack" width="100%" /></a></td>
+<td width="33%"><a href="https://github.com/syedmuqriz/factoryio-scene-solutions/tree/main/16-pick-and-place-xyz"><img src="assets/clip-pick-place.gif" alt="Three-axis arm placing boxes on pallets" width="100%" /></a></td>
+<td width="33%"><a href="https://github.com/syedmuqriz/factoryio-scene-solutions/tree/main/20-production-line"><img src="assets/clip-machining.gif" alt="Two robots loading two machining centers" width="100%" /></a></td>
+</tr>
+<tr>
+<td align="center"><b>Automated warehouse</b><br />Stacker crane, first in first out</td>
+<td align="center"><b>Pick and place XYZ</b><br />Three analog axes</td>
+<td align="center"><b>Production line</b><br />Two machines in parallel</td>
+</tr>
+</table>
 
-I build PLC programs for Siemens S7-1500 and test them on simulated machines in Factory I/O. Before my degree I maintained semiconductor production equipment for two years as a technician at Carsem.
+**[factoryio-scene-solutions](https://github.com/syedmuqriz/factoryio-scene-solutions)** has a PLC program for every built-in scene of Factory I/O, from one conveyor to this warehouse. It holds 469 ladder networks and 133 live tests, all with written results. The clips play at 3 times the real speed.
 
----
+### One detail: stopping a stacker crane
 
-## Featured Project: Factory I/O Scene Solutions
+The crane gets a cell number and drives there by itself. If the program only stops its own steps, the crane still drives on to its cell after Stop. Target 0 means "stay where you are", so one network sends 0 while the scene is stopped:
 
-<a href="https://github.com/syedmuqriz/factoryio-scene-solutions">
-  <img src="assets/factoryio-scenes.jpg" alt="21 factory scenes, solved in ladder logic" width="100%" />
-</a>
+```text
+Network 30: Hold the crane after a stop
 
-PLC programs for all 21 built-in scenes of Factory I/O, from one conveyor to an automated warehouse. Written in ladder logic in TIA Portal V16.
+[/"sRun"] ----- ( "sStep" == 15, 60, 100, 110 or 150 ) ----- [ MOVE 0 -> "TargetPosition" ]
+```
 
-| What | Detail |
-| :--- | :--- |
-| **Control** | Step sequences, analog axes, PID level control, a stacker crane |
-| **Testing** | 133 live tests, with stops in the middle of a movement and blocked sensors |
-| **Documentation** | I/O map, ladder logic and demo clip for each scene |
+After Start, the active step sends the cell number again and the crane finishes its trip. [See the full program](https://github.com/syedmuqriz/factoryio-scene-solutions/tree/main/21-automated-warehouse)
 
-**[Open the repository](https://github.com/syedmuqriz/factoryio-scene-solutions)**
+## Rules in these programs
 
----
+- **One writer for each output.** If a motor runs, there is one place to look.
+- **A stop needs a new Start.** Releasing the E-stop moves nothing.
+- **Reset clears the fault, never moves the machine.**
+- **A fault has a code, a cause and an action** in the documentation.
 
-## Other Projects
+## More projects
 
 | Project | What it does | Built with |
 | :--- | :--- | :--- |
-| **Festo MPS 203 production line** | Three stations work as one line: distributing, joining and sorting by colour. A dashboard shows counts and faults. Started as a lab exercise. | `S7-1500` `S7-GRAPH` `PROFINET` `Node-RED` |
-| **Colour sorting line** | Sorts green, blue and metal parts into three lanes with two pushers. In progress. | `S7-1500` `LAD` `Factory I/O` |
-| **ASTRA intelligent go-kart centre** | Design of a go-kart centre with RFID, central monitoring and a full network: VLAN, DHCP, DNS, routing and firewall. Web dashboards for fleet, maintenance and registration. | `Cisco Packet Tracer` `HTML` `CSS` `JavaScript` |
-| **Smart table tennis bat** | Recognises forehand, backhand and smash on the bat itself. Team of two. **Gold award, Ekspo Rekacipta UniMAP 2026.** | `Arduino Nano 33 BLE` `Edge Impulse` `C++` |
+| **Festo MPS 203 line** | Three stations work as one line: distributing, joining, sorting. Live dashboard for counts and faults. Started as a lab exercise. | S7-1500, S7-GRAPH, PROFINET, Node-RED |
+| **Smart table tennis bat** | Recognises forehand, backhand and smash on the bat itself. Team of two. **Gold, Ekspo Rekacipta UniMAP 2026.** | Arduino Nano 33 BLE, Edge Impulse, C++ |
+| **ASTRA go-kart centre** | Network and dashboard design with VLANs, routing, firewall and RFID. | Cisco Packet Tracer, JavaScript |
 
----
+## Tools
 
-## Experience
+**Control** TIA Portal V16, S7-1500, LAD, S7-GRAPH, SCL, WinCC<br />
+**Simulation** Factory I/O, S7-PLCSIM Advanced<br />
+**Networks and IIoT** PROFINET, Node-RED, RFID, Cisco Packet Tracer<br />
+**Software** C++, Python, JavaScript, SQL, Git
 
-**Production Line Technician, Carsem (M-Site) Sdn. Bhd., Ipoh** · Sep 2022 to Sep 2024
+<details>
+<summary><b>Experience, education and training</b></summary>
 
-- Preventive and corrective maintenance on semiconductor production equipment
-- Troubleshooting of mechanical, electrical and pneumatic faults
-- Machine setup, calibration and test runs before production
-- Work with engineers on maintenance and process improvement
+<br />
 
-## Education
+**Production Line Technician, Carsem (M-Site), Ipoh** · Sep 2022 to Sep 2024<br />
+Preventive and corrective maintenance, troubleshooting of mechanical, electrical and pneumatic faults, machine setup and calibration.
 
-| Study | Where | When | Result |
-| :--- | :--- | :--- | :--- |
-| **B.Tech (Hons) Industrial Electronic Automation** | Universiti Malaysia Perlis (UniMAP) | Oct 2024 to present | CGPA 3.96 |
-| **Diploma in Electronic Technology** | Kolej Vokasional Seri Manjung | Oct 2020 to Sep 2022 | CGPA 3.79 |
+**B.Tech (Hons) Industrial Electronic Automation, UniMAP** · Oct 2024 to present<br />
+CGPA 3.96, Dean's List for 4 semesters.
 
----
+**Diploma in Electronic Technology, Kolej Vokasional Seri Manjung** · Oct 2020 to Sep 2022<br />
+CGPA 3.79.
 
-## Tech Stack
+**Siemens and Festo training, in progress or waiting for the certificate**
 
-**PLC, HMI and SCADA**
+- Siemens: TIA-PRO1, TIA-SERVE1, TIA-SERVE2, TIA-WCCS (WinCC SCADA), DI-INTROC
+- Festo: Applied PLC Programming of I4.0 Learning System, Modular PLC Programming of MPS 203
 
-![TIA Portal](https://img.shields.io/badge/TIA%20Portal-009999?style=flat-square) ![SIMATIC S7-1500](https://img.shields.io/badge/SIMATIC%20S7--1500-009999?style=flat-square) ![Ladder Logic (LAD)](https://img.shields.io/badge/Ladder%20Logic%20(LAD)-4B5563?style=flat-square) ![S7-GRAPH](https://img.shields.io/badge/S7--GRAPH-4B5563?style=flat-square) ![SCL](https://img.shields.io/badge/SCL-4B5563?style=flat-square) ![WinCC](https://img.shields.io/badge/WinCC-005B9F?style=flat-square) ![Festo MPS 203](https://img.shields.io/badge/Festo%20MPS%20203-0091DC?style=flat-square)
-
-**Simulation, networks and IIoT**
-
-![Factory I/O](https://img.shields.io/badge/Factory%20I%2FO-1F6FEB?style=flat-square) ![S7-PLCSIM Advanced](https://img.shields.io/badge/S7--PLCSIM%20Advanced-1F6FEB?style=flat-square) ![PROFINET](https://img.shields.io/badge/PROFINET-6B7280?style=flat-square) ![Node-RED](https://img.shields.io/badge/Node--RED-8F0000?style=flat-square&logo=nodered&logoColor=white) ![RFID](https://img.shields.io/badge/RFID-6B7280?style=flat-square) ![Cisco Packet Tracer](https://img.shields.io/badge/Cisco%20Packet%20Tracer-1BA0D7?style=flat-square&logo=cisco&logoColor=white)
-
-**Embedded and software**
-
-![Arduino](https://img.shields.io/badge/Arduino-00979D?style=flat-square&logo=arduino&logoColor=white) ![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-B8960C?style=flat-square&logo=javascript&logoColor=white) ![HTML and CSS](https://img.shields.io/badge/HTML%20and%20CSS-E34F26?style=flat-square&logo=html5&logoColor=white) ![SQL](https://img.shields.io/badge/SQL-4B5563?style=flat-square) ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-
----
-
-## Training
-
-| Course | Provider |
-| :--- | :--- |
-| **S7-1500 TIA Portal Programming 1** (TIA-PRO1) | Siemens |
-| **TIA Portal Service and Maintenance 1 and 2** (TIA-SERVE1, TIA-SERVE2) | Siemens |
-| **SIMATIC WinCC SCADA in TIA Portal** (TIA-WCCS) | Siemens |
-| **Totally Integrated Automation Digital Enterprise** (DI-INTROC) | Siemens |
-| **Applied PLC Programming of I4.0 Learning System** | Festo |
-| **Modular PLC Programming of MPS 203 I4.0 System** | Festo |
-
----
-
-<div align="center">
-
-**Contact:** [LinkedIn](https://www.linkedin.com/in/syeddmuqriz-work/) · [sdmqrz@gmail.com](mailto:sdmqrz@gmail.com)
-
-</div>
+</details>

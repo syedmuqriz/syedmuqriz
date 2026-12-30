@@ -3,13 +3,20 @@
   <img src="assets/header-light.svg" alt="Syed Muqriz, industrial automation: Siemens PLC, SCADA and industrial networks" width="100%" />
 </picture>
 
-<br />
+## 💫 About Me
 
-**Automation student at UniMAP · CGPA 3.96 · 2 years in machine maintenance at Carsem**
+Automation student at UniMAP, CGPA 3.96. Two years in machine maintenance at Carsem.<br />
+**Looking for a 12-month industrial internship in automation engineering.**
 
-**Looking for a 12-month industrial internship in automation engineering**
+## 🌐 Socials
 
-## Featured work
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/syeddmuqriz-work/) [![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:syeddmuqriz@gmail.com)
+
+## 💻 Tech Stack
+
+![TIA Portal](https://img.shields.io/badge/TIA%20Portal-009999?style=for-the-badge) ![S7-1500](https://img.shields.io/badge/S7--1500-009999?style=for-the-badge) ![WinCC](https://img.shields.io/badge/WinCC-005B9F?style=for-the-badge) ![Ladder](https://img.shields.io/badge/Ladder-374151?style=for-the-badge) ![S7-GRAPH](https://img.shields.io/badge/S7--GRAPH-374151?style=for-the-badge) ![SCL](https://img.shields.io/badge/SCL-374151?style=for-the-badge) ![Factory I/O](https://img.shields.io/badge/Factory%20I%2FO-1F6FEB?style=for-the-badge) ![PLCSIM Advanced](https://img.shields.io/badge/PLCSIM%20Advanced-1F6FEB?style=for-the-badge) ![PROFINET](https://img.shields.io/badge/PROFINET-4B5563?style=for-the-badge) ![Node-RED](https://img.shields.io/badge/Node--RED-8F0000?style=for-the-badge&logo=nodered&logoColor=white) ![Packet Tracer](https://img.shields.io/badge/Packet%20Tracer-1BA0D7?style=for-the-badge) ![Arduino](https://img.shields.io/badge/Arduino-00979D?style=for-the-badge&logo=arduino&logoColor=white) ![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-B8960C?style=for-the-badge&logo=javascript&logoColor=white) ![SQL](https://img.shields.io/badge/SQL-4B5563?style=for-the-badge) ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+
+## 🏭 Featured Project
 
 <table width="100%">
 <tr>
@@ -26,59 +33,4 @@
 
 **[21 Factory I/O scenes in ladder logic](https://github.com/syedmuqriz/factoryio-scene-solutions)** · 469 networks · 133 live tests
 
-## More projects
-
-- **Festo MPS 203 line** · three stations with a live dashboard
-- **Smart table tennis bat** · Gold, Ekspo Rekacipta UniMAP 2026
-- **ASTRA go-kart centre** · network and dashboard design
-
-## Tools
-
-`TIA Portal` `S7-1500` `LAD` `S7-GRAPH` `SCL` `WinCC` `Factory I/O` `PLCSIM Advanced` `PROFINET` `Node-RED` `Packet Tracer` `C++` `Python` `JavaScript` `SQL`
-
-<details>
-<summary><b>How I stop a stacker crane, and my programming rules</b></summary>
-
-<br />
-
-The crane gets a cell number and drives there by itself. If the program only stops its own steps, the crane still drives on to its cell after Stop. Target 0 means "stay where you are", so one network sends 0 while the scene is stopped:
-
-```text
-Network 30: Hold the crane after a stop
-
-[/"sRun"] ----- ( "sStep" == 15, 60, 100, 110 or 150 ) ----- [ MOVE 0 -> "TargetPosition" ]
-```
-
-After Start, the active step sends the cell number again and the crane finishes its trip. [See the full program](https://github.com/syedmuqriz/factoryio-scene-solutions/tree/main/21-automated-warehouse)
-
-- **One writer for each output.** If a motor runs, there is one place to look.
-- **A stop needs a new Start.** Releasing the E-stop moves nothing.
-- **Reset clears the fault, never moves the machine.**
-- **A fault has a code, a cause and an action** in the documentation.
-
-</details>
-
-<details>
-<summary><b>Experience, education and training</b></summary>
-
-<br />
-
-**Production Line Technician, Carsem (M-Site), Ipoh** · Sep 2022 to Sep 2024<br />
-Preventive and corrective maintenance, troubleshooting of mechanical, electrical and pneumatic faults, machine setup and calibration.
-
-**B.Tech (Hons) Industrial Electronic Automation, UniMAP** · Oct 2024 to present<br />
-CGPA 3.96, Dean's List for 4 semesters.
-
-**Diploma in Electronic Technology, Kolej Vokasional Seri Manjung** · Oct 2020 to Sep 2022<br />
-CGPA 3.79.
-
-**Siemens and Festo training, in progress or waiting for the certificate**
-
-- Siemens: TIA-PRO1, TIA-SERVE1, TIA-SERVE2, TIA-WCCS (WinCC SCADA), DI-INTROC
-- Festo: Applied PLC Programming of I4.0 Learning System, Modular PLC Programming of MPS 203
-
-</details>
-
----
-
-**Contact:** [LinkedIn](https://www.linkedin.com/in/syeddmuqriz-work/) · [syeddmuqriz@gmail.com](mailto:syeddmuqriz@gmail.com)
+🏆 **Gold award, Ekspo Rekacipta UniMAP 2026** · Smart table tennis bat

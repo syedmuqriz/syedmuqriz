@@ -5,13 +5,11 @@
 
 <br />
 
-I build control programs for Siemens S7-1500 and test what happens when things go wrong: a stop in the middle of a movement, a jammed part, a blocked sensor.
+**Automation student at UniMAP · CGPA 3.96 · 2 years in machine maintenance at Carsem**
 
-Industrial Electronic Automation student at UniMAP, CGPA 3.96. Before that, two years of machine maintenance in semiconductor production at Carsem.
+**Looking for a 12-month industrial internship in automation engineering**
 
-**Looking for a 12-month industrial internship in automation engineering.** [LinkedIn](https://www.linkedin.com/in/syeddmuqriz-work/) · [sdmqrz@gmail.com](mailto:sdmqrz@gmail.com)
-
-## Selected work: 21 factory scenes in ladder logic
+## Featured work
 
 <table width="100%">
 <tr>
@@ -26,9 +24,22 @@ Industrial Electronic Automation student at UniMAP, CGPA 3.96. Before that, two 
 </tr>
 </table>
 
-**[factoryio-scene-solutions](https://github.com/syedmuqriz/factoryio-scene-solutions)** has a PLC program for every built-in scene of Factory I/O, from one conveyor to this warehouse. It holds 469 ladder networks and 133 live tests, all with written results. The clips play at 3 times the real speed.
+**[21 Factory I/O scenes in ladder logic](https://github.com/syedmuqriz/factoryio-scene-solutions)** · 469 networks · 133 live tests
 
-### One detail: stopping a stacker crane
+## More projects
+
+- **Festo MPS 203 line** · three stations with a live dashboard
+- **Smart table tennis bat** · Gold, Ekspo Rekacipta UniMAP 2026
+- **ASTRA go-kart centre** · network and dashboard design
+
+## Tools
+
+`TIA Portal` `S7-1500` `LAD` `S7-GRAPH` `SCL` `WinCC` `Factory I/O` `PLCSIM Advanced` `PROFINET` `Node-RED` `Packet Tracer` `C++` `Python` `JavaScript` `SQL`
+
+<details>
+<summary><b>How I stop a stacker crane, and my programming rules</b></summary>
+
+<br />
 
 The crane gets a cell number and drives there by itself. If the program only stops its own steps, the crane still drives on to its cell after Stop. Target 0 means "stay where you are", so one network sends 0 while the scene is stopped:
 
@@ -40,27 +51,12 @@ Network 30: Hold the crane after a stop
 
 After Start, the active step sends the cell number again and the crane finishes its trip. [See the full program](https://github.com/syedmuqriz/factoryio-scene-solutions/tree/main/21-automated-warehouse)
 
-## Rules in these programs
-
 - **One writer for each output.** If a motor runs, there is one place to look.
 - **A stop needs a new Start.** Releasing the E-stop moves nothing.
 - **Reset clears the fault, never moves the machine.**
 - **A fault has a code, a cause and an action** in the documentation.
 
-## More projects
-
-| Project | What it does | Built with |
-| :--- | :--- | :--- |
-| **Festo MPS 203 line** | Three stations work as one line: distributing, joining, sorting. Live dashboard for counts and faults. Started as a lab exercise. | S7-1500, S7-GRAPH, PROFINET, Node-RED |
-| **Smart table tennis bat** | Recognises forehand, backhand and smash on the bat itself. Team of two. **Gold, Ekspo Rekacipta UniMAP 2026.** | Arduino Nano 33 BLE, Edge Impulse, C++ |
-| **ASTRA go-kart centre** | Network and dashboard design with VLANs, routing, firewall and RFID. | Cisco Packet Tracer, JavaScript |
-
-## Tools
-
-**Control** TIA Portal V16, S7-1500, LAD, S7-GRAPH, SCL, WinCC<br />
-**Simulation** Factory I/O, S7-PLCSIM Advanced<br />
-**Networks and IIoT** PROFINET, Node-RED, RFID, Cisco Packet Tracer<br />
-**Software** C++, Python, JavaScript, SQL, Git
+</details>
 
 <details>
 <summary><b>Experience, education and training</b></summary>

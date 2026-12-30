@@ -5,8 +5,12 @@
 
 ## 💫 About Me
 
-Automation student at UniMAP, CGPA 3.96. Two years in machine maintenance at Carsem.<br />
-**Looking for a 12-month industrial internship in automation engineering.**
+I am an Industrial Electronic Automation student at Universiti Malaysia Perlis (UniMAP). I build PLC programs for Siemens S7-1500 and test them on simulated machines.
+
+- 🎓 **B.Tech (Hons), UniMAP** · CGPA 3.96 · Dean's List for 4 semesters
+- 🔧 **2 years at Carsem, Ipoh** · maintenance and troubleshooting of semiconductor production machines
+- 📚 **Siemens and Festo training** · TIA Portal, WinCC SCADA and MPS 203, in progress
+- 🎯 **Looking for a 12-month industrial internship in automation engineering**
 
 ## 🌐 Socials
 

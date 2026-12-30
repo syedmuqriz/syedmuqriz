@@ -82,3 +82,7 @@ CGPA 3.79.
 - Festo: Applied PLC Programming of I4.0 Learning System, Modular PLC Programming of MPS 203
 
 </details>
+
+---
+
+**Contact:** [LinkedIn](https://www.linkedin.com/in/syeddmuqriz-work/) · [syeddmuqriz@gmail.com](mailto:syeddmuqriz@gmail.com)
